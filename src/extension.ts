@@ -38,8 +38,8 @@ export function activate(context: vscode.ExtensionContext) {
 
         vscode.commands.registerCommand('nullapt.installSkill', async () => {
             const name = await vscode.window.showInputBox({
-                prompt: 'Skill name (e.g. web-search or web-search@1.0.0)',
-                placeHolder: 'web-search',
+                prompt: 'Skill name (e.g. nullapt/web-search or alice/cool-thing@1.0.0)',
+                placeHolder: 'nullapt/web-search',
             });
             if (!name) return;
             await vscode.window.withProgress(
