@@ -1,0 +1,111 @@
+{
+  "name": "vscode-nullapt",
+  "displayName": "nullapt",
+  "description": "Browse, install, and manage nullapt AI skills from VS Code",
+  "version": "0.1.0",
+  "publisher": "nullapt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nullapt/vscode-nullapt"
+  },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Machine Learning"],
+  "keywords": ["nullapt", "wasm", "mcp", "ai", "skills", "llm"],
+  "icon": "media/icon.png",
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nullapt.listSkills",
+        "title": "nullapt: List Installed Skills"
+      },
+      {
+        "command": "nullapt.installSkill",
+        "title": "nullapt: Install Skill"
+      },
+      {
+        "command": "nullapt.removeSkill",
+        "title": "nullapt: Remove Skill"
+      },
+      {
+        "command": "nullapt.browseRegistry",
+        "title": "nullapt: Browse Registry"
+      },
+      {
+        "command": "nullapt.verifyManifest",
+        "title": "nullapt: Verify SKILL.json Signature"
+      },
+      {
+        "command": "nullapt.publishSkill",
+        "title": "nullapt: Publish Skill"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "nullapt",
+          "title": "nullapt",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "nullapt": [
+        {
+          "id": "nullapt.installedSkills",
+          "name": "Installed Skills"
+        },
+        {
+          "id": "nullapt.registrySkills",
+          "name": "Registry"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "nullapt",
+      "properties": {
+        "nullapt.registryUrl": {
+          "type": "string",
+          "default": "https://registry.nullapt.dev",
+          "description": "Registry URL (use for self-hosted instances)"
+        },
+        "nullapt.cliPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to nullapt CLI binary (leave empty to use PATH)"
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "nullapt.verifyManifest",
+          "when": "resourceFilename == SKILL.json",
+          "group": "nullapt"
+        },
+        {
+          "command": "nullapt.publishSkill",
+          "when": "resourceFilename == SKILL.json",
+          "group": "nullapt"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "dev": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-cli": "^0.0.6",
+    "@vscode/test-electron": "^2.3.8",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  }
+}
